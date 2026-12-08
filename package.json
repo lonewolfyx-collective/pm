@@ -26,6 +26,7 @@
     "./ni": "./dist/ni.mjs",
     "./remove": "./dist/remove.mjs",
     "./run": "./dist/run.mjs",
+    "./spring": "./dist/spring.mjs",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -39,7 +40,8 @@
     "clearn": "./bin/clearn.mjs",
     "init": "./bin/init.mjs",
     "create": "./bin/create.mjs",
-    "run": "./bin/run.mjs"
+    "run": "./bin/run.mjs",
+    "spring": "./bin/spring.mjs"
   },
   "files": [
     "bin",

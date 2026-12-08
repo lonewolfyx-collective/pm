@@ -22,6 +22,7 @@ The package provides these commands:
 | `fix` | Find and run a script matching `fix` |
 | `clearn` | Delete dependency directories, build output, and caches |
 | `init` | Generate a project or create a workspace package manifest |
+| `spring create-modules` | Scaffold and register a Spring Boot module in a Maven project |
 
 Package operations use the detected package manager. Catalog installation with `ni` requires pnpm; `catalog` commands require a `pnpm-workspace.yaml` file.
 
