@@ -90,6 +90,7 @@ export default defineCommand({
 
     // step 3.
     // 根据用户运行的目录即 args.cwd 下执行 mvn -B -N archetype:generate -DarchetypeCatalog=local -DarchetypeGroupId=com.lonewolfyx -DarchetypeArtifactId=springboot-service-archetype -DarchetypeVersion=1.0.0-SNAPSHOT -DgroupId=com.example -DartifactId=order-service -Dversion=1.0.0-SNAPSHOT -Dpackage=com.example.order
+    const artifactId = 'order-service'
     await x('mvn', [
       '-B',
       '-N',
@@ -100,7 +101,7 @@ export default defineCommand({
       `-DarchetypeArtifactId=${archetype.artifactId}`,
       `-DarchetypeVersion=${archetype.version}`,
       '-DgroupId=com.example',
-      '-DartifactId=order-service',
+      `-DartifactId=${artifactId}`,
       '-Dversion=1.0.0-SNAPSHOT',
       '-Dpackage=com.example.order',
     ], {
@@ -109,6 +110,20 @@ export default defineCommand({
         stdio: 'pipe',
       },
       throwOnError: true,
+    })
+
+    await replaceInFile({
+      files: join(args.cwd, artifactId, 'pom.xml'),
+      disableGlobs: true,
+      from: /<parent>.*?<\/parent>/s,
+      to: (parent: string) => {
+        const relativePath = '<relativePath>../pom.xml</relativePath>'
+        const existing = /<relativePath\s*(?:\/>|>[^<]*<\/relativePath>)/
+        if (existing.test(parent)) {
+          return parent.replace(existing, relativePath)
+        }
+        return parent.replace(/>(\s*)(<version>[^<]*<\/version>)/, `>$1$2$1${relativePath}`)
+      },
     })
 
     await replaceInFile({
