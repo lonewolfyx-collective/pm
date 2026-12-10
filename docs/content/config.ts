@@ -20,8 +20,7 @@ export const markdown: MarkdownLocaleOptions = {
 }
 
 export default defineAdditionalConfig({
-  title: '一组更顺手的包管理 CLI',
-  description: '面向依赖、pnpm catalog 与工作区项目的命令行工具',
+  description: '管理 Node.js 项目的依赖、pnpm catalog 和脚本，并在 Maven 项目中创建 Spring Boot 模块。',
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },

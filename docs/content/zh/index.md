@@ -3,11 +3,11 @@ layout: home
 
 hero:
   name: '@lonewolfyx/pm'
-  text: 一组更顺手的包管理 CLI
-  tagline: 安装与移除依赖、维护 pnpm catalog、运行项目脚本，以及初始化和清理工作区。
+  text: Node.js 与 Spring Boot 项目的 CLI
+  tagline: 管理 Node.js 项目的依赖、pnpm catalog 和脚本，初始化或清理工作区，也能在现有 Maven 项目中创建 Spring Boot 模块。
   image:
     src: /hero-terminal.svg
-    alt: pm 命令行工作流示意图
+    alt: 在终端中将 Vite 加入 pnpm catalog，并在 Maven 项目中生成 Spring Boot 模块。
     width: 520
     height: 400
     fetchpriority: high
@@ -26,8 +26,10 @@ features:
     details: 支持依赖分类、迁移、重命名、合并、删除与无用项清理，并同步 package.json 引用。
   - title: Monorepo 友好
     details: 根据 pnpm-workspace.yaml 发现工作区项目，支持跨包移除依赖和创建包清单。
-  - title: 交互式操作
-    details: 在脚本、项目或 catalog 目标不唯一时给出清晰的终端选择，而不是要求记住复杂参数。
+  - title: Spring Boot 模块
+    details: 在 Maven 聚合项目中选择模板，生成 Spring Boot 服务子模块并登记到聚合项目的 POM。
+    link: /commands/spring
+    linkText: 查看模块创建用法
 ---
 
 ## 命令一览
@@ -45,4 +47,4 @@ features:
 | [`clearn`](/commands/clearn) | 递归删除依赖目录、构建产物和缓存 |
 | [`create`](/commands/create) | 交互选择模板和目录，下载模板文件 |
 | [`init`](/commands/init) | 初始化包配置、项目模板、工作区包或 GitHub 工作流 |
-| [`spring`](/commands/spring) | 在现有 Maven 项目中创建 Spring Boot 模块 |
+| [`spring create-modules`](/commands/spring) | 在现有 Maven 项目中创建 Spring Boot 模块 |

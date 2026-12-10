@@ -75,6 +75,16 @@ run docs
 
 不传关键词时始终显示选择器；传入关键词时，单个匹配直接执行，多个匹配供选择，没有匹配则报错。未配置脚本时警告并结束。`dev`、`build`、`lint` 和 `fix` 分别使用命令名作为固定关键词，详见[运行脚本](/commands/scripts)。
 
+## 创建 Spring Boot 模块
+
+安装 JDK 和 Maven，并确认终端能运行 `mvn -v`。用 `--cwd` 指向包含聚合 `pom.xml` 的现有 Maven 项目目录。
+
+```bash
+spring create-modules --cwd ./my-maven-project
+```
+
+选择 `Microservice Modules` 模板后，命令会生成 `order-service` 子模块，并更新聚合项目的 `pom.xml`。依赖要求和生成细节见 [Spring Boot 模块命令文档](/commands/spring)。
+
 ## 指定工作目录
 
 全部命令都接受 `-c, --cwd <dir>`：
@@ -95,5 +105,4 @@ clearn --cwd ./apps/web
 
 - 单仓库或 monorepo 的目录解析规则见[工作目录与工作区](./workspace)。
 - 使用 pnpm 集中维护版本见[pnpm Catalog](./catalog)。
-- 在 Maven 项目中创建服务见 [Spring Boot 模块](/commands/spring)。
 - 所有选项可在 [CLI 速查](/reference/cli) 中快速查询。

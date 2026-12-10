@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 import { markdown as zhMarkdown } from '../content/config.ts'
 
 export default defineConfig({
-  title: 'A set of more convenient CLI for package management',
+  title: '@lonewolfyx/pm',
   head: [
     ['meta', { name: 'theme-color', content: '#fdfdfb', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#11110f', media: '(prefers-color-scheme: dark)' }],

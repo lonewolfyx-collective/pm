@@ -3,11 +3,11 @@ layout: home
 
 hero:
   name: '@lonewolfyx/pm'
-  text: A friendlier package-management CLI
-  tagline: Install and remove dependencies, maintain pnpm catalogs, run project scripts, and initialize or clean workspaces.
+  text: CLI tools for Node.js and Spring Boot
+  tagline: Manage Node.js dependencies, pnpm catalogs, and scripts, initialize or clean workspaces, and create Spring Boot modules in existing Maven projects.
   image:
     src: /hero-terminal.svg
-    alt: pm command-line workflow illustration
+    alt: Terminal examples showing Vite added to a pnpm catalog and a Spring Boot module generated in a Maven project.
     width: 520
     height: 400
     fetchpriority: high
@@ -26,8 +26,10 @@ features:
     details: Classify, move, rename, merge, remove, and clean catalog entries while keeping package.json references aligned.
   - title: Monorepo friendly
     details: Discovers workspace projects from pnpm-workspace.yaml and supports cross-package dependency removal and package initialization.
-  - title: Interactive by default
-    details: Presents clear terminal choices when scripts, projects, or catalog destinations are ambiguous.
+  - title: Spring Boot modules
+    details: Choose a template to generate a Spring Boot service module and register it in the Maven aggregator POM.
+    link: /en/commands/spring
+    linkText: See how to create a module
 ---
 
 ## Commands
@@ -45,7 +47,7 @@ features:
 | [`clearn`](/en/commands/clearn) | Recursively delete dependency directories, build output, and caches |
 | [`create`](/en/commands/create) | Interactively select a template and directory, then download template files |
 | [`init`](/en/commands/init) | Initialize package configuration, project templates, workspace packages, or GitHub workflows |
-| [`spring`](/en/commands/spring) | Create a Spring Boot module in an existing Maven project |
+| [`spring create-modules`](/en/commands/spring) | Create a Spring Boot module in an existing Maven project |
 
 ::: tip Command spelling
 The published command is named `clearn`, including the letter `r`. Enter it exactly as shown.

@@ -2,8 +2,7 @@ import { defineAdditionalConfig } from 'vitepress'
 import { footer } from '../../.vitepress/footer.ts'
 
 export default defineAdditionalConfig({
-  title: 'package management CLI',
-  description: 'CLI tools for dependencies, pnpm catalogs, and workspace projects',
+  description: 'Manage dependencies, pnpm catalogs, and scripts for Node.js projects, and create Spring Boot modules in Maven projects.',
   themeConfig: {
     nav: [
       { text: 'Home', link: '/en/' },
