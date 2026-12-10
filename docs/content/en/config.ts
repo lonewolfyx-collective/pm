@@ -21,7 +21,7 @@ export default defineAdditionalConfig({
         ],
       },
       {
-        text: 'Commands',
+        text: 'Node.js Commands',
         collapsed: false,
         items: [
           { text: 'ni: Install Dependencies', link: '/en/commands/ni' },
@@ -31,6 +31,12 @@ export default defineAdditionalConfig({
           { text: 'clearn: Clean Artifacts', link: '/en/commands/clearn' },
           { text: 'create: Create from a Template', link: '/en/commands/create' },
           { text: 'init: Initialize Projects', link: '/en/commands/init' },
+        ],
+      },
+      {
+        text: 'Java Commands',
+        collapsed: false,
+        items: [
           { text: 'spring: Create a Spring Boot Module', link: '/en/commands/spring' },
         ],
       },
