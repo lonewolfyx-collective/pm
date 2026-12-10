@@ -1,6 +1,6 @@
 # @lonewolfyx/pm
 
-CLI tools for dependency management, pnpm catalogs, and workspace projects. Install and remove packages, organize shared versions, choose project scripts, and clean generated files from the terminal.
+CLI tools for Node.js and Spring Boot projects. Manage dependencies and pnpm catalogs, run package scripts, initialize or clean workspaces, and create Spring Boot modules in existing Maven projects.
 
 ## Installation
 
@@ -304,3 +304,13 @@ init --monorepo
 Choose an existing workspace folder or enter a custom folder, then provide the package name. The command creates a directory and a `package.json` using its built-in library template.
 
 If no workspace folders are found, it asks whether to create one. Custom folders are registered as `<folder>/*` in `pnpm-workspace.yaml`; the workspace file is created when needed. This mode creates the package manifest without running the external project generator.
+
+## Create a Spring Boot module
+
+With a JDK and Maven installed, point the command at an existing Maven aggregator project.
+
+```bash
+spring create-modules --cwd ./my-maven-project
+```
+
+Choose `Microservice Modules` to generate the `order-service` child module and register it in the aggregator's `pom.xml`. See the [Spring Boot module command guide](docs/content/en/commands/spring.md) for prerequisites and dependency requirements.

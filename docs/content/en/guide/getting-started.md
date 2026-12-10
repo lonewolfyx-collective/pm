@@ -75,6 +75,16 @@ run docs
 
 Without a keyword, the selector always opens. With a keyword, a single match runs automatically, multiple matches open a selector, and no matches produce an error. Missing or empty scripts produce a warning and end the command. `dev`, `build`, `lint`, and `fix` use their command names as fixed keywords; see [Run Scripts](/en/commands/scripts).
 
+## Create a Spring Boot Module
+
+Install a JDK and Maven, and verify that `mvn -v` works. Use `--cwd` to point to an existing Maven project directory with an aggregator `pom.xml`.
+
+```bash
+spring create-modules --cwd ./my-maven-project
+```
+
+Select `Microservice Modules` to generate the `order-service` child module and update the aggregator's `pom.xml`. See the [Spring Boot module command guide](/en/commands/spring) for dependency requirements and generated files.
+
 ## Set the Working Directory
 
 Every command accepts `-c, --cwd <dir>`:
@@ -95,5 +105,4 @@ Relative paths are resolved from the terminal's current directory. Workspace dis
 
 - Read [Working Directory and Workspaces](./workspace) for repository discovery rules.
 - Read [pnpm Catalogs](./catalog) to centralize dependency versions.
-- Follow the [Spring Boot module guide](/en/commands/spring) to add a service to a Maven project.
 - Use the [CLI Cheat Sheet](/en/reference/cli) for a compact list of commands and options.

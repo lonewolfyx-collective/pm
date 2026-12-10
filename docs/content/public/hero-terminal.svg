@@ -4,13 +4,12 @@
   <circle cx="53" cy="68" r="4" fill="#0A0A0A"/>
   <circle cx="69" cy="68" r="4" fill="#A8A8A1"/>
   <circle cx="85" cy="68" r="4" fill="#D7D7D1"/>
-  <text x="352" y="72" fill="#6A6A64" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.4">WORKSPACE / READY</text>
-  <text x="56" y="130" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">~/workspace</text>
-  <text x="56" y="162" fill="#0A0A0A" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17" font-weight="600">› ni vue -D</text>
-  <text x="56" y="194" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">catalog:dev · package.json synced</text>
+  <text x="352" y="72" fill="#6A6A64" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.4">PROJECT WORKFLOWS</text>
+  <text x="56" y="130" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">~/workspace/web</text>
+  <text x="56" y="162" fill="#0A0A0A" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17" font-weight="600">› ni --catalog-name dev -D vite</text>
+  <text x="56" y="194" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">vite saved to catalog:dev</text>
   <path d="M56 218H464" stroke="#D7D7D1"/>
-  <text x="56" y="254" fill="#0A0A0A" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17" font-weight="600">› dev</text>
-  <text x="56" y="286" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">selected apps/docs · pnpm run dev</text>
-  <rect x="56" y="310" width="96" height="22" fill="#0A0A0A"/>
-  <text x="69" y="325" fill="#FDFDFB" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="1.2">RUNNING  ✓</text>
+  <text x="56" y="248" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">~/workspace/services</text>
+  <text x="56" y="280" fill="#0A0A0A" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17" font-weight="600">› spring create-modules</text>
+  <text x="56" y="312" fill="#7A7A73" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">order-service created · pom.xml updated</text>
 </svg>
