@@ -58,7 +58,7 @@ export default defineAdditionalConfig({
         ],
       },
       {
-        text: '命令',
+        text: 'Node.js 命令',
         collapsed: false,
         items: [
           { text: 'ni：安装依赖', link: '/commands/ni' },
@@ -68,6 +68,12 @@ export default defineAdditionalConfig({
           { text: 'clearn：清理产物', link: '/commands/clearn' },
           { text: 'create：从模板创建项目', link: '/commands/create' },
           { text: 'init：初始化项目', link: '/commands/init' },
+        ],
+      },
+      {
+        text: 'Java 命令',
+        collapsed: false,
+        items: [
           { text: 'spring：创建 Spring Boot 模块', link: '/commands/spring' },
         ],
       },
