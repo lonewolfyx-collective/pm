@@ -22,6 +22,7 @@ fix --help
 clearn --help
 create --help
 init --help
+spring --help
 ```
 
 Use `--version` to print the installed CLI version.
@@ -94,4 +95,5 @@ Relative paths are resolved from the terminal's current directory. Workspace dis
 
 - Read [Working Directory and Workspaces](./workspace) for repository discovery rules.
 - Read [pnpm Catalogs](./catalog) to centralize dependency versions.
+- Follow the [Spring Boot module guide](/en/commands/spring) to add a service to a Maven project.
 - Use the [CLI Cheat Sheet](/en/reference/cli) for a compact list of commands and options.

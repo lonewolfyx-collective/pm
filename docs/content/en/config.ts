@@ -32,6 +32,7 @@ export default defineAdditionalConfig({
           { text: 'clearn: Clean Artifacts', link: '/en/commands/clearn' },
           { text: 'create: Create from a Template', link: '/en/commands/create' },
           { text: 'init: Initialize Projects', link: '/en/commands/init' },
+          { text: 'spring: Create a Spring Boot Module', link: '/en/commands/spring' },
         ],
       },
       {

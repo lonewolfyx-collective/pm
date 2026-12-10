@@ -45,6 +45,7 @@ features:
 | [`clearn`](/en/commands/clearn) | Recursively delete dependency directories, build output, and caches |
 | [`create`](/en/commands/create) | Interactively select a template and directory, then download template files |
 | [`init`](/en/commands/init) | Initialize package configuration, project templates, workspace packages, or GitHub workflows |
+| [`spring`](/en/commands/spring) | Create a Spring Boot module in an existing Maven project |
 
 ::: tip Command spelling
 The published command is named `clearn`, including the letter `r`. Enter it exactly as shown.

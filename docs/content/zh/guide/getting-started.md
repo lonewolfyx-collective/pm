@@ -22,6 +22,7 @@ fix --help
 clearn --help
 create --help
 init --help
+spring --help
 ```
 
 使用 `--version` 可以查看当前 CLI 版本。
@@ -94,4 +95,5 @@ clearn --cwd ./apps/web
 
 - 单仓库或 monorepo 的目录解析规则见[工作目录与工作区](./workspace)。
 - 使用 pnpm 集中维护版本见[pnpm Catalog](./catalog)。
+- 在 Maven 项目中创建服务见 [Spring Boot 模块](/commands/spring)。
 - 所有选项可在 [CLI 速查](/reference/cli) 中快速查询。

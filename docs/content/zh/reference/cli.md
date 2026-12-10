@@ -41,6 +41,7 @@
 | 从模板创建项目 | `init my-project --git` |
 | 创建工作区包 | `init my-package --monorepo` |
 | 添加 GitHub 工作流 | `init --github` |
+| 在现有 Maven 项目中创建 [Spring Boot 模块](/commands/spring) | `spring create-modules --cwd ./my-maven-project` |
 
 ## Catalog 子命令选项
 
@@ -69,6 +70,7 @@
 | `init` | `--github`, `--ci`, `--ci-cd`, `--cd` | 添加 GitHub 工作流 |
 | `init` | `--git` | 模板项目生成时初始化 Git |
 | `init` | `-p`, `--dependencies` | 已声明，目前不改变执行行为 |
+| `spring create-modules` | `--sync-only` | 已声明，同步尚未实现，传入后仍会创建模块 |
 
 `create` 只声明公共选项，模板和目录在交互提示中选择。`ni` 在 pnpm 输出被忽略的构建脚本列表后会自动运行 `approve-builds --all`，详见 [ni 文档](/commands/ni#pnpm-构建脚本审批)。
 

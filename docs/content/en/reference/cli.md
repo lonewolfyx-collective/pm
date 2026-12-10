@@ -41,6 +41,7 @@
 | Create a project from a template | `init my-project --git` |
 | Create a workspace package | `init my-package --monorepo` |
 | Add GitHub workflows | `init --github` |
+| Create a [Spring Boot module](/en/commands/spring) in an existing Maven project | `spring create-modules --cwd ./my-maven-project` |
 
 ## Catalog Subcommand Options
 
@@ -69,6 +70,7 @@
 | `init` | `--github`, `--ci`, `--ci-cd`, `--cd` | Add GitHub workflows |
 | `init` | `--git` | Initialize Git when generating a template project |
 | `init` | `-p`, `--dependencies` | Declared but currently does not change behavior |
+| `spring create-modules` | `--sync-only` | Declared but unimplemented. Passing it still runs module creation |
 
 `create` declares only shared options; choose the template and directory at its prompts. When pnpm outputs a list of ignored build scripts, `ni` automatically runs `approve-builds --all`; see [ni](/en/commands/ni#pnpm-build-script-approval).
 

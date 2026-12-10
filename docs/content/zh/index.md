@@ -45,3 +45,4 @@ features:
 | [`clearn`](/commands/clearn) | 递归删除依赖目录、构建产物和缓存 |
 | [`create`](/commands/create) | 交互选择模板和目录，下载模板文件 |
 | [`init`](/commands/init) | 初始化包配置、项目模板、工作区包或 GitHub 工作流 |
+| [`spring`](/commands/spring) | 在现有 Maven 项目中创建 Spring Boot 模块 |

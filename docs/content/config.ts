@@ -69,6 +69,7 @@ export default defineAdditionalConfig({
           { text: 'clearn：清理产物', link: '/commands/clearn' },
           { text: 'create：从模板创建项目', link: '/commands/create' },
           { text: 'init：初始化项目', link: '/commands/init' },
+          { text: 'spring：创建 Spring Boot 模块', link: '/commands/spring' },
         ],
       },
       {
