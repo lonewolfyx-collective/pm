@@ -1,6 +1,6 @@
 import type { PackageJson } from 'pkg-types'
-import type { PomDocument, ResolveConfig } from '@/types.ts'
-import { access, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import type { ResolveConfig } from '@/types.ts'
+import { access, readdir, rm, stat } from 'node:fs/promises'
 import path, { resolve } from 'node:path'
 import { x } from 'tinyexec'
 
@@ -60,35 +60,6 @@ export async function clearDirectory(dirPath: string): Promise<void> {
 
     await rm(path.join(dirPath, entry), { recursive: true, force: true })
   }
-}
-
-const pomXmlOptions = {
-  ignoreAttributes: false,
-  commentPropName: '#comment',
-  cdataPropName: '#cdata',
-}
-
-export async function parsePom(file: string): Promise<PomDocument> {
-  const xml = await readFile(file, 'utf8')
-  const { SyntaxValidator } = await import('fast-xml-validator')
-  SyntaxValidator.validate(xml)
-
-  const { XMLParser } = await import('fast-xml-parser')
-  const parser = new XMLParser({
-    ...pomXmlOptions,
-    parseTagValue: false,
-    trimValues: false,
-    tagValueProcessor: (_tag, value) => value.trim() ? value : '',
-  })
-  return parser.parse(xml)
-}
-
-export async function updatePom(file: string, pom: PomDocument): Promise<void> {
-  const xml = await readFile(file, 'utf8')
-  const { default: XMLBuilder } = await import('fast-xml-builder')
-  const updated = new XMLBuilder({ ...pomXmlOptions, suppressEmptyNode: true, format: true }).build(pom)
-  const output = xml.endsWith('\n') ? updated : updated.trimEnd()
-  await writeFile(file, xml.includes('\r\n') ? output.replaceAll('\n', '\r\n') : output, 'utf8')
 }
 
 const TRAILING_DOT_RE = /\.$/
