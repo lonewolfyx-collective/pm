@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 import { defineCommand } from 'citty'
 import { downloadTemplate } from 'giget'
-import { replaceInFile } from 'replace-in-file'
 import { x } from 'tinyexec'
 import { defaultArgs } from '@/args/default.ts'
+import { parsePom, updatePom } from '@/utils.ts'
 
 const archetype = {
   groupId: 'com.lonewolfyx',
@@ -112,27 +112,62 @@ export default defineCommand({
       throwOnError: true,
     })
 
-    await replaceInFile({
-      files: join(args.cwd, artifactId, 'pom.xml'),
-      disableGlobs: true,
-      from: /<parent>.*?<\/parent>/s,
-      to: (parent: string) => {
-        const relativePath = '<relativePath>../pom.xml</relativePath>'
-        const existing = /<relativePath\s*(?:\/>|>[^<]*<\/relativePath>)/
-        if (existing.test(parent)) {
-          return parent.replace(existing, relativePath)
-        }
-        return parent.replace(/>(\s*)(<version>[^<]*<\/version>)/, `>$1$2$1${relativePath}`)
-      },
-    })
+    const pomFile = join(args.cwd, artifactId, 'pom.xml')
+    const pom = await parsePom(pomFile)
+    console.log(pom)
+    const { project } = pom
+    const { parent } = project
 
-    await replaceInFile({
-      files: '.idea/misc.xml',
-      from: /(?:^[\t ]*)?<option\s+name="ignoredFiles"\s*(?:\/>|>.*?<\/option>)(?:[\t ]*\r?\n)?/gms,
-      to: '',
-      allowEmptyPaths: true,
-      glob: { cwd: args.cwd, absolute: true },
-    })
+    project.name = `\${project.artifactId}`
+    parent!.relativePath = '../pom.xml'
+    delete project.groupId
+    delete project.version
+    delete project.properties
+    delete project.dependencyManagement
+    project.dependencies = [
+      {
+        dependency: [
+          {
+            groupId: 'com.lonewolfyx',
+            artifactId: 'common',
+            version: `\${revision}`,
+          },
+          {
+            groupId: 'org.springframework.boot',
+            artifactId: 'spring-boot-starter-web',
+          },
+          {
+            groupId: 'com.alibaba.cloud',
+            artifactId: 'spring-cloud-starter-alibaba-nacos-discovery',
+          },
+          {
+            groupId: 'com.alibaba.cloud',
+            artifactId: 'spring-cloud-starter-alibaba-nacos-config',
+          },
+          {
+            groupId: 'org.springframework.cloud',
+            artifactId: 'spring-cloud-starter-openfeign',
+          },
+          {
+            groupId: 'org.springframework.cloud',
+            artifactId: 'spring-cloud-starter-loadbalancer',
+          },
+          {
+            groupId: 'com.alibaba.cloud',
+            artifactId: 'spring-cloud-starter-alibaba-sentinel',
+          },
+        ],
+      },
+    ]
+    await updatePom(pomFile, pom)
+
+    // await replaceInFile({
+    //   files: '.idea/misc.xml',
+    //   from: /(?:^[\t ]*)?<option\s+name="ignoredFiles"\s*(?:\/>|>.*?<\/option>)(?:[\t ]*\r?\n)?/gms,
+    //   to: '',
+    //   allowEmptyPaths: true,
+    //   glob: { cwd: args.cwd, absolute: true },
+    // })
 
     console.log('请刷新 Maven 项目')
   },
