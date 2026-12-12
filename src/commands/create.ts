@@ -24,6 +24,11 @@ runCommand('create', async (config) => {
         placeholder: '123456789',
         defaultValue: '123456789',
       }),
+      database_user: () => text({
+        message: '请输入数据库用户名:',
+        placeholder: 'user',
+        defaultValue: 'user',
+      }),
       database_password: () => text({
         message: '请输入数据库密码:',
         placeholder: '123456789',
@@ -48,6 +53,8 @@ runCommand('create', async (config) => {
       `MYSQL_ROOT_PASSWORD=${mysql.root_password}`,
       '-e',
       `MYSQL_DATABASE=${mysql.database}`,
+      '-e',
+      `MYSQL_USER=${mysql.database_user}`,
       '-e',
       `MYSQL_PASSWORD=${mysql.database_password}`,
       '-p',
