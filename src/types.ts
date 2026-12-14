@@ -86,3 +86,8 @@ export interface ResolveTemplate {
   templates: Record<string, TemplateData>
   name: string
 }
+
+export interface CreateStrategy {
+  matches: (name: string) => boolean
+  run: (config: ResolveConfig, selection: ResolveTemplate) => Promise<void>
+}
