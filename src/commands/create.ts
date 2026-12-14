@@ -64,6 +64,8 @@ runCommand('create', async (config) => {
       '--restart',
       'unless-stopped',
       'mysql:latest',
+      '--character-set-server=utf8mb4',
+      '--collation-server=utf8mb4_unicode_520_ci',
     ]
     if (mysql.docker_command) {
       outro([
