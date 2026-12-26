@@ -1,6 +1,7 @@
 import type { CreateStrategy } from '@/types.ts'
 import { cancel, isCancel } from '@clack/prompts'
 import { createMysql } from '@/create/mysql.ts'
+import { createRedis } from '@/create/redis.ts'
 import { createFromTemplate } from '@/create/template.ts'
 import { runCommand } from '@/run.ts'
 import { choicesTemplate } from '@/template.ts'
@@ -9,6 +10,10 @@ const strategies: CreateStrategy[] = [
   {
     matches: name => name === 'mysql',
     run: createMysql,
+  },
+  {
+    matches: name => name === 'redis',
+    run: createRedis,
   },
 ]
 

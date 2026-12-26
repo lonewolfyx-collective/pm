@@ -36,6 +36,7 @@
 | Clean lockfiles too | `clearn --lockfile` |
 | Clear a directory, keeping only its top-level `.git` | `clearn --all --cwd ./temporary-project` |
 | Interactively select and download a project template | `create` |
+| [Print a Redis command or start a container](/en/commands/create#run-redis-with-docker) | Run `create` and select `redis` |
 | Create a template project under a specified working directory | `create --cwd ./apps` |
 | Initialize package configuration | `init` |
 | Create a project from a template | `init my-project --git` |
