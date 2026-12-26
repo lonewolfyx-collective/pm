@@ -1,6 +1,6 @@
-# create：从模板创建项目
+# create：创建项目或启动数据库
 
-`create` 交互选择模板和目标目录，然后下载模板文件。
+运行 `create` 后，选择项目模板下载文件，或选择 `redis`、`mysql` 生成 Docker 命令或直接启动容器。
 
 ## 用法
 
@@ -11,7 +11,27 @@ create --cwd ./apps
 
 命令从 `lonewolfyx-template/starter` 仓库的 `templates` 目录获取模板定义，因此需要网络连接。模板列表以实际获取的内容为准。
 
-## 执行流程
+## 用 Docker 创建 Redis
+
+运行 `create` 并选择 `redis`。直接启动容器前，请确认本机已安装 Docker 并启动 Docker 服务。
+
+1. **是否设置 Redis 密码** 默认选「否」。选「是」后输入密码，不能留空或只输入空白字符。
+2. **请输入 Redis 端口** 直接回车使用本机端口 `6379`，也可输入 `1` 到 `65535` 之间的整数。容器内端口固定为 `6379`。
+3. **是否返回 Docker 命令** 默认选「是」，只打印命令。选「否」会立即执行 `docker run`，在后台启动容器。
+
+::: warning 密码以明文显示
+输入时终端会显示密码。生成的命令也会在 `--requirepass` 后包含密码，分享前请用占位符替换密码。
+:::
+
+例如，跳过密码、输入端口 `6380` 并选择输出命令，会得到以下结果。复制执行后，可通过 `127.0.0.1:6380` 连接 Redis。
+
+```bash
+docker run -d --name redis -p 127.0.0.1:6380:6379 -v redis:/data --restart unless-stopped redis:latest
+```
+
+容器名固定为 `redis`，端口仅绑定本机回环地址。Docker 将命名卷 `redis` 挂载到 `/data`，并按 `unless-stopped` 策略重启容器。
+
+## 从模板创建项目
 
 1. 获取模板列表，显示模板名称和描述供选择；
 2. 输入目标目录，默认值来自所选模板的 `defaultDir`；
@@ -24,6 +44,8 @@ create --cwd ./apps
 :::
 
 ## 与 init 的区别
+
+下表比较两条命令创建模板项目时的行为。
 
 | 行为 | `create` | `init <name>` |
 | --- | --- | --- |

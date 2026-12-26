@@ -27,19 +27,24 @@ export async function fetchTemplates(): Promise<
   return templates
 }
 
-export async function choicesTemplate(): Promise<ResolveTemplate> {
+export async function choicesTemplate(localName?: string): Promise<ResolveTemplate> {
   const templatesSpinner = spinner()
   templatesSpinner.start('Loading available templates')
   const availableTemplates = await fetchTemplates()
   templatesSpinner.stop('Templates loaded')
 
+  const options = Object.entries(availableTemplates).map(([value, data]) => ({
+    value,
+    label: value,
+    hint: data.description,
+  }))
+  if (localName && !availableTemplates[localName]) {
+    options.push({ value: localName, label: localName, hint: 'Docker' })
+  }
+
   const templateName = await select({
     message: 'Which template would you like to use?',
-    options: Object.entries(availableTemplates).map(([value, data]) => ({
-      value,
-      label: value,
-      hint: data.description,
-    })),
+    options,
   }) as string
 
   return {

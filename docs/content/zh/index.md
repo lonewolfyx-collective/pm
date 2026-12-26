@@ -45,6 +45,6 @@ features:
 | [`lint`](/commands/scripts) | 模糊查找并运行名称匹配 `lint` 的脚本 |
 | [`fix`](/commands/scripts) | 模糊查找并运行名称匹配 `fix` 的脚本 |
 | [`clearn`](/commands/clearn) | 递归删除依赖目录、构建产物和缓存 |
-| [`create`](/commands/create) | 交互选择模板和目录，下载模板文件 |
+| [`create`](/commands/create) | 下载项目模板，或用 Docker 创建 Redis、MySQL 容器 |
 | [`init`](/commands/init) | 初始化包配置、项目模板、工作区包或 GitHub 工作流 |
 | [`spring create-modules`](/commands/spring) | 在现有 Maven 项目中创建 Spring Boot 模块 |
