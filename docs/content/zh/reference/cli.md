@@ -36,7 +36,7 @@
 | 连同锁文件一起清理 | `clearn --lockfile` |
 | 清空指定目录，仅保留顶层 `.git` | `clearn --all --cwd ./temporary-project` |
 | 交互选择并下载项目模板 | `create` |
-| [生成 Redis 命令或启动容器](/commands/create#用-docker-创建-redis) | 运行 `create` 并选择 `redis` |
+| [生成 Docker 命令或启动容器](/commands/create#用-docker-创建服务) | 运行 `create` 并选择服务 |
 | 在指定工作目录下创建模板项目 | `create --cwd ./apps` |
 | 初始化包配置 | `init` |
 | 从模板创建项目 | `init my-project --git` |
