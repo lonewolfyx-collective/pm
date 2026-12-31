@@ -35,7 +35,7 @@ export async function choicesTemplate(localName?: string): Promise<ResolveTempla
 
   const options = Object.entries(availableTemplates).map(([value, data]) => ({
     value,
-    label: value,
+    label: data.name,
     hint: data.description,
   }))
   if (localName && !availableTemplates[localName]) {
