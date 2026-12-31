@@ -1,5 +1,9 @@
 import type { CreateStrategy } from '@/types.ts'
 import { cancel, isCancel } from '@clack/prompts'
+import { createElasticsearch } from '@/create/elasticsearch.ts'
+import { createKafka } from '@/create/kafka.ts'
+import { createKibana } from '@/create/kibana.ts'
+import { createLogstash } from '@/create/logstash.ts'
 import { createMysql } from '@/create/mysql.ts'
 import { createRedis } from '@/create/redis.ts'
 import { createFromTemplate } from '@/create/template.ts'
@@ -14,6 +18,22 @@ const strategies: CreateStrategy[] = [
   {
     matches: name => name === 'redis',
     run: createRedis,
+  },
+  {
+    matches: name => name === 'elasticsearch',
+    run: createElasticsearch,
+  },
+  {
+    matches: name => name === 'kafka' || name === 'kafaka',
+    run: createKafka,
+  },
+  {
+    matches: name => name === 'kibana',
+    run: createKibana,
+  },
+  {
+    matches: name => name === 'logstash',
+    run: createLogstash,
   },
 ]
 

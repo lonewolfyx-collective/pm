@@ -1,6 +1,6 @@
-# create: Create a Project or Start a Database
+# create: Create a Project or Start a Docker Service
 
-Run `create` and choose a project template to download its files. Choose `redis` or `mysql` to print a Docker command or start a container.
+Run `create` and select a project template to download its files, or select a service to print a Docker command or start a container.
 
 ## Usage
 
@@ -11,9 +11,47 @@ create --cwd ./apps
 
 The command fetches template definitions from the `templates` directory in `lonewolfyx-template/starter`, so network access is required. Available templates depend on the fetched definitions.
 
+## Run Services with Docker
+
+To start a container directly, install Docker and start the Docker daemon first.
+
+The menu shows a service once its JSON file appears in the remote template list. For example, `elasticsearch.json` adds `elasticsearch`. Kafka accepts both `kafka` and `kafaka` as template names.
+
+The four services below print a command by default. Select No at the final prompt to run `docker run` in the background. Each container uses the service name and binds its host port to `127.0.0.1`. Press Enter for the default port or enter an integer from 1 to 65535.
+
+| Option | Default host port | Container port | Image version |
+| --- | --- | --- | --- |
+| `elasticsearch` | 9200 | 9200 | 8.19.26 |
+| `kibana` | 5601 | 5601 | 8.19.26 |
+| `kafka` | 9092 | 19092 | 4.1.1 |
+| `logstash` | 5044 | 5044 | 8.19.26 |
+
+### Elasticsearch and Kibana
+
+1. Select `elasticsearch` first. Secure login is off by default. Enter the host port and, if you enabled secure login, set a password of at least six characters for `elastic`. Elasticsearch runs as a single node and stores data in the `elasticsearch` Docker volume.
+2. Once Elasticsearch is ready, run `create` again and select `kibana`. Match the Elasticsearch security setting. Enter the Kibana port and, for secure login, the same `elastic` password.
+3. Enter the Elasticsearch URL. The default is `http://localhost:9200`. For example, use `http://localhost:19200` if you published Elasticsearch on port 19200. The Kibana container accesses local services through `host.docker.internal`, which your Docker environment must support.
+4. Open `http://localhost:5601` or replace 5601 with your chosen port. For secure login, sign in as `elastic` with the password you set.
+
+With secure login enabled, Kibana requests a service token from Elasticsearch before starting. If you print the command, the token request runs when you execute it and requires `curl` and Node.js.
+
+::: warning Local development
+Elasticsearch uses HTTP. The password prompt masks your input, but the generated command includes the password in plain text. Replace it before sharing the command.
+:::
+
+### Kafka
+
+Select `kafka` and enter the host port. Kafka runs as a single KRaft node. Local clients connect to `localhost:9092` or the custom host port you entered. Kafka tools inside the container connect to `localhost:9092`.
+
+### Logstash
+
+Select `logstash`, enter the host port, and provide a pipeline configuration file. Press Enter to use the default pipeline, which receives Beats events and writes them to standard output.
+
+Docker mounts the custom file read-only. Relative paths resolve from `--cwd` or the current directory by default. For example, enter `pipeline.conf` after running `create --cwd ./apps` to mount `./apps/pipeline.conf`. Set the input port in the file to the container port `5044`.
+
 ## Run Redis with Docker
 
-Run `create` and select `redis`. To start the container directly, install Docker and start the Docker daemon first.
+Run `create` and select `redis`.
 
 1. **Set a Redis password?** The default is No. Choose Yes to enter a password. Empty or whitespace-only passwords are rejected.
 2. **Enter the Redis port.** Press Enter for host port `6379` or enter an integer from `1` to `65535`. Redis listens on port `6379` inside the container.
